@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d2557">
+  <title>TEF — ยืนยันการรับทราบเรื่อง / มอบหมายงาน</title>
+  <link rel="icon" type="image/png" href="./tef_royal_logo_web.png">
+  <link rel="apple-touch-icon" href="./tef_royal_logo_web.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      font-family: 'FEI', 'FEI Sans', 'Sukhumvit Set', 'Sukhumvit', 'Montserrat', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .tef-font {
+      font-family: 'FEI', 'FEI Sans', 'Sukhumvit Set', 'Sukhumvit', 'Montserrat', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .tef-en {
+      font-family: 'FEI', 'FEI Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .tef-th {
+      font-family: 'Sukhumvit Set', 'Sukhumvit', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .page-shell {
+        padding: 28px 16px 36px;
+      }
+    }
+
+    /* Main Card */
+    .ack-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    /* Deep Royal Navy Header */
+    .tef-header-navy {
+      background-color: #0d2557;
+      background-image: linear-gradient(135deg, #071739 0%, #0d2557 52%, #16377a 100%);
+      padding: 16px 20px;
+      color: #FFFFFF;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-titles {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-org {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.375;
+      color: rgba(219, 234, 254, 0.95);
+      margin: 0;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.375;
+      color: #FFFFFF;
+      margin: 6px 0 0;
+    }
+
+    .header-logo-wrap {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tef-crest {
+      height: 88px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+      border: 0;
+      outline: none;
+    }
+
+    @media (max-width: 359px) {
+      .tef-crest {
+        height: 76px;
+      }
+      .tef-header-navy {
+        padding: 14px 16px;
+      }
+    }
+
+    /* Header Badges Row */
+    .header-badges {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-urgency {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #FFFFFF;
+      background-color: #475569;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-urgency.urg-critical { background-color: #dc2626; }
+    .badge-urgency.urg-high { background-color: #d97706; }
+    .badge-urgency.urg-normal { background-color: #2563eb; }
+    .badge-urgency.urg-low { background-color: #475569; }
+
+    .badge-category {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .badge-ack-id {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(219, 234, 254, 0.90);
+      word-break: break-all;
+    }
+
+    /* Card Body Views */
+    .card-body {
+      padding: 20px;
+    }
+
+    @media (max-width: 359px) {
+      .card-body {
+        padding: 16px;
+      }
+    }
+
+    .stack-16 {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Inline Form Error Banner */
+    .inline-alert {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .inline-alert-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: #DC2626;
+      margin-top: 1px;
+    }
+
+    /* Form Detail Blocks */
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      color: #1E3A8A;
+      margin: 0;
+    }
+
+    .subject-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #171717;
+      line-height: 1.4;
+      margin: 4px 0 0;
+      word-break: break-word;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    @media (max-width: 339px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: #64748B;
+      margin: 0;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 2px 0 0;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .meta-value.deadline-urgent {
+      color: #DC2626;
+    }
+
+    .summary-text {
+      font-size: 14px;
+      color: #404040;
+      line-height: 1.65;
+      margin: 4px 0 0;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    /* Note Input */
+    .note-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .note-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #525252;
+      line-height: 1.4;
+    }
+
+    .note-counter {
+      font-size: 11px;
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      font-size: 14px;
+      color: #171717;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .note-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .note-input:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
+    .note-input:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Action Buttons */
+    .actions-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    /* Style A: Glossy 3D Emerald Pill */
+    .btn-green-a {
+      width: 100%;
+      min-height: 54px;
+      padding: 11px 14px 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, #27c75b 0%, #16a34a 52%, #13803b 100%);
+      border: 2px solid #146c35;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.36), inset 0 2px 1px rgba(255, 255, 255, 0.35), inset 0 -2px 2px rgba(0, 0, 0, 0.14);
+      color: #FFFFFF;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-green-a:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 11px 24px rgba(22, 163, 74, 0.44), inset 0 2px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-green-a:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-green-a:focus-visible {
+      outline: 3px solid rgba(22, 163, 74, 0.45);
+      outline-offset: 2px;
+    }
+
+    .btn-green-a:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-green-label {
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn-check-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      color: #15803D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Secondary Button: Clean Outline Navy Pill */
+    .btn-navy-outline {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      border: 2px solid rgba(30, 58, 138, 0.25);
+      background-color: #FFFFFF;
+      color: #172554;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-navy-outline:hover:not(:disabled) {
+      background-color: #EFF6FF;
+      border-color: rgba(30, 58, 138, 0.45);
+    }
+
+    .btn-navy-outline:focus-visible {
+      outline: 3px solid rgba(30, 58, 138, 0.3);
+      outline-offset: 2px;
+    }
+
+    .btn-navy-outline:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .q-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      border: 2px solid #1E3A8A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Retry Button */
+    .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      border: 0;
+      background-color: #0d2557;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-retry:hover {
+      background-color: #16377a;
+    }
+
+    .btn-retry:active {
+      transform: translateY(1px);
+    }
+
+    /* Footer Bar inside Card */
+    .card-footer-bar {
+      padding-top: 12px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 12px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pdpa-tag {
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    /* Centered State Panels (Loading, Receipt, Expired, Error) */
+    .state-panel {
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .state-panel.pop-in {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 4px solid #A7F3D0;
+      border-top-color: #059669;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .spinner-ring.navy {
+      border-color: #BFDBFE;
+      border-top-color: #0d2557;
+    }
+
+    .state-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .state-icon.emerald {
+      background-color: #D1FAE5;
+      color: #059669;
+    }
+
+    .state-icon.amber {
+      background-color: #FEF3C7;
+      color: #D97706;
+    }
+
+    .state-icon.slate {
+      background-color: #E2E8F0;
+      color: #475569;
+    }
+
+    .state-icon.rose {
+      background-color: #FFE4E6;
+      color: #E11D48;
+    }
+
+    .state-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .state-title.emerald { color: #065F46; }
+    .state-title.amber { color: #B45309; }
+    .state-title.slate { color: #1E293B; }
+    .state-title.rose { color: #9F1239; }
+    .state-title.navy { color: #0d2557; }
+
+    .state-subtitle {
+      font-size: 13px;
+      color: #525252;
+      line-height: 1.6;
+      margin: 4px 0 0;
+      max-width: 360px;
+      word-break: break-word;
+    }
+
+    /* Summary Receipt Box */
+    .receipt-box {
+      width: 100%;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .receipt-box.emerald {
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+    }
+
+    .receipt-box.amber {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+    }
+
+    .receipt-box.slate {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .receipt-key {
+      color: #64748B;
+      flex-shrink: 0;
+    }
+
+    .receipt-val {
+      font-weight: 700;
+      color: #0F172A;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .receipt-val.emerald { color: #047857; }
+    .receipt-val.amber { color: #B45309; }
+    .receipt-val.slate { color: #334155; }
+
+    .receipt-block-row {
+      padding-top: 8px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .receipt-block-val {
+      color: #1E293B;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .receipt-close-hint {
+      font-size: 12px;
+      color: #64748B;
+      margin: 0;
+    }
+
+    /* Bottom Organization Caption */
+    .page-caption {
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0 8px;
+    }
+  </style>
+</head>
+<body class="tef-font">
+  <main class="page-shell">
+    <section class="ack-card" aria-label="TEF Email Acknowledgment">
+      <!-- Deep Royal Navy Header -->
+      <header class="tef-header-navy">
+        <div class="header-top">
+          <div class="header-titles">
+            <p class="header-org tef-en">Thailand Equestrian Federation under The Royal Patronage</p>
+            <h1 class="header-title tef-th">ยืนยันการรับทราบเรื่อง / มอบหมายงาน</h1>
+          </div>
+          <div class="header-logo-wrap">
+            <img
+              src="./tef_royal_logo_web.png"
+              alt="TEF Royal Patronage Crest"
+              class="tef-crest"
+              height="88"
+              decoding="async"
+            >
+          </div>
+        </div>
+        <div id="header-badges" class="header-badges hidden">
+          <span id="badge-urgency" class="badge-urgency tef-en"></span>
+          <span id="badge-category" class="badge-category tef-en"></span>
+          <span id="badge-ack-id" class="badge-ack-id tef-en"></span>
+        </div>
+      </header>
+
+      <!-- VIEW: LOADING / SUBMITTING -->
+      <div id="view-loading" class="state-panel" role="status" aria-live="polite">
+        <div id="loading-spinner" class="spinner-ring navy" aria-hidden="true"></div>
+        <div>
+          <p id="loading-title" class="state-title navy tef-th">กำลังโหลดรายละเอียดงาน...</p>
+          <p id="loading-subtitle" class="state-subtitle tef-th">กำลังเชื่อมต่อระบบ TEF อย่างปลอดภัย กรุณารอสักครู่</p>
+        </div>
+      </div>
+
+      <!-- VIEW: ACTION FORM -->
+      <div id="view-form" class="card-body stack-16 hidden">
+        <div id="form-error-banner" class="inline-alert hidden" role="alert" aria-live="assertive">
+          <svg class="inline-alert-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+          </svg>
+          <span id="form-error-text" class="tef-th"></span>
+        </div>
+
+        <div>
+          <p class="field-label tef-th">หัวเรื่อง</p>
+          <p id="field-subject" class="subject-text tef-font"></p>
+        </div>
+
+        <div class="meta-grid">
+          <div>
+            <p class="meta-label tef-th">ผู้รับผิดชอบ</p>
+            <p id="field-role" class="meta-value tef-th"></p>
+          </div>
+          <div>
+            <p class="meta-label tef-th">กำหนดเวลา (ICT)</p>
+            <p id="field-deadline" class="meta-value tef-en"></p>
+          </div>
+        </div>
+
+        <div>
+          <p class="field-label tef-th">สรุปใจความสำคัญ (คัดกรอง PDPA แล้ว)</p>
+          <p id="field-summary" class="summary-text tef-th"></p>
+        </div>
+
+        <div class="note-group">
+          <div class="note-label-row">
+            <label for="ack-note-input" class="note-label tef-th">หมายเหตุเพิ่มเติม (ไม่บังคับ — ห้ามกรอกเลขบัตร/ข้อมูลลับ)</label>
+            <span id="note-counter" class="note-counter tef-en">0/300</span>
+          </div>
+          <input
+            id="ack-note-input"
+            type="text"
+            maxlength="300"
+            autocomplete="off"
+            placeholder="เช่น รับทราบแล้ว กำลังประสานฝ่ายที่เกี่ยวข้องครับ"
+            class="note-input tef-th"
+          >
+        </div>
+
+        <div class="actions-group">
+          <button id="btn-confirm-ack" type="button" class="btn-green-a tef-th">
+            <span class="btn-green-label">ยืนยันรับทราบเรื่อง/งานนี้แล้ว</span>
+            <span class="btn-check-circle" aria-hidden="true">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </span>
+          </button>
+
+          <button id="btn-need-info" type="button" class="btn-navy-outline tef-th">
+            <span class="q-circle tef-en" aria-hidden="true">?</span>
+            <span>ขอข้อมูลเพิ่มเติม / ติดต่อธุรการ Admin</span>
+          </button>
+        </div>
+
+        <div class="card-footer-bar tef-th">
+          <span id="footer-sla-text">เป้าหมาย SLA: -</span>
+          <span class="pdpa-tag tef-en">PDPA Protected</span>
+        </div>
+      </div>
+
+      <!-- VIEW: DONE RECEIPT (ACKNOWLEDGED / NEED_INFO) -->
+      <div id="view-receipt" class="state-panel pop-in hidden" role="status" aria-live="polite">
+        <div id="receipt-icon-ack" class="state-icon emerald hidden" aria-hidden="true">
+          <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div id="receipt-icon-need-info" class="state-icon amber hidden" aria-hidden="true">
+          <span class="tef-en" style="font-size: 32px; font-weight: 700; line-height: 1;">?</span>
+        </div>
+
+        <div>
+          <h2 id="receipt-title" class="state-title emerald tef-th"></h2>
+          <p id="receipt-subtitle" class="state-subtitle tef-th"></p>
+        </div>
+
+        <div id="receipt-box" class="receipt-box emerald">
+          <div id="receipt-subject-row" class="receipt-block-row hidden" style="padding-top: 0; border-top: 0;">
+            <span class="receipt-key tef-th">หัวเรื่อง</span>
+            <span id="receipt-subject" class="receipt-block-val tef-font"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-key tef-th">สถานะ:</span>
+            <span id="receipt-status" class="receipt-val emerald tef-en"></span>
+          </div>
+          <div id="receipt-time-row" class="receipt-row">
+            <span id="receipt-time-label" class="receipt-key tef-th">เวลาที่กดยืนยัน:</span>
+            <span id="receipt-time" class="receipt-val tef-en"></span>
+          </div>
+          <div id="receipt-speed-row" class="receipt-row hidden">
+            <span class="receipt-key tef-th">ความเร็วตอบสนอง:</span>
+            <span id="receipt-speed" class="receipt-val emerald tef-th"></span>
+          </div>
+          <div id="receipt-note-row" class="receipt-block-row hidden">
+            <span class="receipt-key tef-th">หมายเหตุ:</span>
+            <span id="receipt-note" class="receipt-block-val tef-th"></span>
+          </div>
+        </div>
+
+        <p class="receipt-close-hint tef-th">คุณสามารถปิดหน้านี้ได้ทันที</p>
+      </div>
+
+      <!-- VIEW: EXPIRED OR CLOSED -->
+      <div id="view-expired" class="state-panel pop-in hidden" role="status" aria-live="polite">
+        <div class="state-icon slate" aria-hidden="true">
+          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2 id="expired-title" class="state-title slate tef-th"></h2>
+          <p id="expired-subtitle" class="state-subtitle tef-th"></p>
+        </div>
+
+        <div id="expired-box" class="receipt-box slate hidden">
+          <div id="expired-subject-row" class="receipt-block-row hidden" style="padding-top: 0; border-top: 0;">
+            <span class="receipt-key tef-th">หัวเรื่อง</span>
+            <span id="expired-subject" class="receipt-block-val tef-font"></span>
+          </div>
+          <div id="expired-role-row" class="receipt-row hidden">
+            <span class="receipt-key tef-th">ผู้รับผิดชอบ:</span>
+            <span id="expired-role" class="receipt-val tef-th"></span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-key tef-th">สถานะ:</span>
+            <span id="expired-status" class="receipt-val slate tef-en"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: INVALID OR ERROR -->
+      <div id="view-error" class="state-panel pop-in hidden" role="alert" aria-live="assertive">
+        <div id="error-icon-invalid" class="state-icon rose hidden" aria-hidden="true">
+          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zm9.303-1.124c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374L10.052 4.878c.866-1.5 3.032-1.5 3.898 0l7.353 10.498z"/>
+          </svg>
+        </div>
+        <div id="error-icon-network" class="state-icon amber hidden" aria-hidden="true">
+          <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2 id="error-title" class="state-title rose tef-th"></h2>
+          <p id="error-subtitle" class="state-subtitle tef-th"></p>
+        </div>
+
+        <button id="btn-retry" type="button" class="btn-retry tef-th hidden">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>ลองใหม่อีกครั้ง</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="page-caption tef-en">Thailand Equestrian Federation under The Royal Patronage</p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwr2WuFU4O8onB1VTwBWmc9uLM8GWR8s16jH6xHF86dfM_0vzE1YgHSmmsScBy0XQke2Q/exec';
+      var REQUEST_TIMEOUT_MS = 25000;
+
+      var state = {
+        token: '',
+        record: null,
+        isSubmitting: false
+      };
+
+      var el = {
+        headerBadges: document.getElementById('header-badges'),
+        badgeUrgency: document.getElementById('badge-urgency'),
+        badgeCategory: document.getElementById('badge-category'),
+        badgeAckId: document.getElementById('badge-ack-id'),
+
+        viewLoading: document.getElementById('view-loading'),
+        loadingSpinner: document.getElementById('loading-spinner'),
+        loadingTitle: document.getElementById('loading-title'),
+        loadingSubtitle: document.getElementById('loading-subtitle'),
+
+        viewForm: document.getElementById('view-form'),
+        formErrorBanner: document.getElementById('form-error-banner'),
+        formErrorText: document.getElementById('form-error-text'),
+        fieldSubject: document.getElementById('field-subject'),
+        fieldRole: document.getElementById('field-role'),
+        fieldDeadline: document.getElementById('field-deadline'),
+        fieldSummary: document.getElementById('field-summary'),
+        noteInput: document.getElementById('ack-note-input'),
+        noteCounter: document.getElementById('note-counter'),
+        btnConfirmAck: document.getElementById('btn-confirm-ack'),
+        btnNeedInfo: document.getElementById('btn-need-info'),
+        footerSlaText: document.getElementById('footer-sla-text'),
+
+        viewReceipt: document.getElementById('view-receipt'),
+        receiptIconAck: document.getElementById('receipt-icon-ack'),
+        receiptIconNeedInfo: document.getElementById('receipt-icon-need-info'),
+        receiptTitle: document.getElementById('receipt-title'),
+        receiptSubtitle: document.getElementById('receipt-subtitle'),
+        receiptBox: document.getElementById('receipt-box'),
+        receiptSubjectRow: document.getElementById('receipt-subject-row'),
+        receiptSubject: document.getElementById('receipt-subject'),
+        receiptStatus: document.getElementById('receipt-status'),
+        receiptTimeRow: document.getElementById('receipt-time-row'),
+        receiptTimeLabel: document.getElementById('receipt-time-label'),
+        receiptTime: document.getElementById('receipt-time'),
+        receiptSpeedRow: document.getElementById('receipt-speed-row'),
+        receiptSpeed: document.getElementById('receipt-speed'),
+        receiptNoteRow: document.getElementById('receipt-note-row'),
+        receiptNote: document.getElementById('receipt-note'),
+
+        viewExpired: document.getElementById('view-expired'),
+        expiredTitle: document.getElementById('expired-title'),
+        expiredSubtitle: document.getElementById('expired-subtitle'),
+        expiredBox: document.getElementById('expired-box'),
+        expiredSubjectRow: document.getElementById('expired-subject-row'),
+        expiredSubject: document.getElementById('expired-subject'),
+        expiredRoleRow: document.getElementById('expired-role-row'),
+        expiredRole: document.getElementById('expired-role'),
+        expiredStatus: document.getElementById('expired-status'),
+
+        viewError: document.getElementById('view-error'),
+        errorIconInvalid: document.getElementById('error-icon-invalid'),
+        errorIconNetwork: document.getElementById('error-icon-network'),
+        errorTitle: document.getElementById('error-title'),
+        errorSubtitle: document.getElementById('error-subtitle'),
+        btnRetry: document.getElementById('btn-retry')
+      };
+
+      function showOnlyView(viewKey) {
+        el.viewLoading.classList.toggle('hidden', viewKey !== 'loading');
+        el.viewForm.classList.toggle('hidden', viewKey !== 'form');
+        el.viewReceipt.classList.toggle('hidden', viewKey !== 'receipt');
+        el.viewExpired.classList.toggle('hidden', viewKey !== 'expired');
+        el.viewError.classList.toggle('hidden', viewKey !== 'error');
+      }
+
+      function safeText(val, fallback) {
+        if (val === null || val === undefined) {
+          return fallback || '';
+        }
+        var s = String(val).trim();
+        return s ? s : (fallback || '');
+      }
+
+      function formatSlaThai(minutes) {
+        var num = Number(minutes);
+        if (!isFinite(num) || num <= 0) {
+          return '';
+        }
+        var m = Math.max(1, Math.round(num));
+        if (m < 60) {
+          return m + ' นาที';
+        }
+        if (m % 60 === 0) {
+          return (m / 60) + ' ชั่วโมง';
+        }
+        var h = Math.floor(m / 60);
+        var rem = m % 60;
+        return h + ' ชั่วโมง ' + rem + ' นาที';
+      }
+
+      function renderHeaderBadges(record) {
+        if (!record) {
+          el.headerBadges.classList.add('hidden');
+          return;
+        }
+
+        var urgency = safeText(record.urgency).toUpperCase();
+        var category = safeText(record.category);
+        var ackId = safeText(record.ackId);
+
+        if (!urgency && !category && !ackId) {
+          el.headerBadges.classList.add('hidden');
+          return;
+        }
+
+        if (urgency) {
+          el.badgeUrgency.textContent = urgency;
+          el.badgeUrgency.className = 'badge-urgency tef-en';
+          if (urgency === 'CRITICAL') {
+            el.badgeUrgency.classList.add('urg-critical');
+          } else if (urgency === 'HIGH') {
+            el.badgeUrgency.classList.add('urg-high');
+          } else if (urgency === 'NORMAL') {
+            el.badgeUrgency.classList.add('urg-normal');
+          } else {
+            el.badgeUrgency.classList.add('urg-low');
+          }
+          el.badgeUrgency.classList.remove('hidden');
+        } else {
+          el.badgeUrgency.classList.add('hidden');
+        }
+
+        if (category) {
+          el.badgeCategory.textContent = category;
+          el.badgeCategory.classList.remove('hidden');
+        } else {
+          el.badgeCategory.classList.add('hidden');
+        }
+
+        if (ackId) {
+          el.badgeAckId.textContent = ackId;
+          el.badgeAckId.classList.remove('hidden');
+        } else {
+          el.badgeAckId.classList.add('hidden');
+        }
+
+        el.headerBadges.classList.remove('hidden');
+      }
+
+      function showLoading(mode, actionType) {
+        if (mode === 'submit') {
+          el.loadingSpinner.className = 'spinner-ring';
+          el.loadingTitle.className = 'state-title emerald tef-th';
+          el.loadingTitle.textContent = actionType === 'NEED_INFO'
+            ? 'กำลังส่งคำขอข้อมูลเพิ่มเติมลงระบบ TEF...'
+            : 'กำลังบันทึกการรับทราบลงระบบ TEF...';
+          el.loadingSubtitle.textContent = 'กรุณารอสักครู่ อย่าเพิ่งปิดหน้านี้';
+        } else {
+          el.loadingSpinner.className = 'spinner-ring navy';
+          el.loadingTitle.className = 'state-title navy tef-th';
+          el.loadingTitle.textContent = 'กำลังโหลดรายละเอียดงาน...';
+          el.loadingSubtitle.textContent = 'กำลังเชื่อมต่อระบบ TEF อย่างปลอดภัย กรุณารอสักครู่';
+        }
+        showOnlyView('loading');
+      }
+
+      function setFormBusy(busy) {
+        state.isSubmitting = busy;
+        el.btnConfirmAck.disabled = busy;
+        el.btnNeedInfo.disabled = busy;
+        el.noteInput.disabled = busy;
+      }
+
+      function showFormError(message) {
+        if (message) {
+          el.formErrorText.textContent = message;
+          el.formErrorBanner.classList.remove('hidden');
+        } else {
+          el.formErrorText.textContent = '';
+          el.formErrorBanner.classList.add('hidden');
+        }
+      }
+
+      function renderActionForm(record) {
+        state.record = record || {};
+        renderHeaderBadges(state.record);
+        showFormError('');
+        setFormBusy(false);
+
+        el.fieldSubject.textContent = safeText(state.record.subjectRedacted, '(ไม่มีหัวเรื่อง)');
+        el.fieldRole.textContent = safeText(state.record.recipientRole, 'ผู้รับผิดชอบที่ได้รับมอบหมาย');
+
+        var deadline = safeText(state.record.deadlineIct, '-');
+        el.fieldDeadline.textContent = deadline;
+        el.fieldDeadline.classList.toggle('deadline-urgent', deadline !== '-' && deadline !== '');
+
+        el.fieldSummary.textContent = safeText(state.record.summaryRedacted, 'ไม่มีรายละเอียดเพิ่มเติม');
+
+        var slaText = formatSlaThai(state.record.slaMinutes);
+        if (slaText) {
+          el.footerSlaText.textContent = 'เป้าหมาย SLA: ภายใน ' + slaText;
+        } else if (safeText(state.record.slaDueBkk)) {
+          el.footerSlaText.textContent = 'กำหนด SLA: ' + safeText(state.record.slaDueBkk);
+        } else {
+          el.footerSlaText.textContent = 'เป้าหมาย SLA: ตามกำหนดในอีเมล';
+        }
+
+        showOnlyView('form');
+      }
+
+      function renderReceipt(opts) {
+        var isNeedInfo = opts.status === 'NEED_INFO';
+        var record = opts.record || state.record || null;
+        if (record) {
+          renderHeaderBadges(record);
+        }
+
+        el.receiptIconAck.classList.toggle('hidden', isNeedInfo);
+        el.receiptIconNeedInfo.classList.toggle('hidden', !isNeedInfo);
+
+        el.receiptTitle.className = 'state-title tef-th ' + (isNeedInfo ? 'amber' : 'emerald');
+        el.receiptBox.className = 'receipt-box ' + (isNeedInfo ? 'amber' : 'emerald');
+        el.receiptStatus.className = 'receipt-val tef-en ' + (isNeedInfo ? 'amber' : 'emerald');
+        el.receiptSpeed.className = 'receipt-val tef-th ' + (isNeedInfo ? 'amber' : 'emerald');
+
+        if (isNeedInfo) {
+          el.receiptTitle.textContent = 'ส่งคำขอข้อมูลเพิ่มเติมแล้ว';
+          el.receiptSubtitle.textContent = safeText(
+            opts.message,
+            'ระบบแจ้งเตือนธุรการ Admin เพื่อติดต่อกลับเรียบร้อยแล้วครับ'
+          );
+          el.receiptStatus.textContent = 'NEED_INFO';
+          el.receiptTimeLabel.textContent = 'เวลาที่ส่งคำขอ:';
+        } else {
+          el.receiptTitle.textContent = 'บันทึกการรับทราบเรียบร้อยแล้ว!';
+          el.receiptSubtitle.textContent = safeText(
+            opts.message,
+            'ระบบอัปเดตลงแท็บ Ack_Tracking และหยุดการทวงซ้ำอัตโนมัติเรียบร้อยครับ'
+          );
+          el.receiptStatus.textContent = 'ACKNOWLEDGED';
+          el.receiptTimeLabel.textContent = 'เวลาที่กดยืนยัน:';
+        }
+
+        var subj = record ? safeText(record.subjectRedacted) : '';
+        if (subj) {
+          el.receiptSubject.textContent = subj;
+          el.receiptSubjectRow.classList.remove('hidden');
+        } else {
+          el.receiptSubjectRow.classList.add('hidden');
+        }
+
+        var timestamp = safeText(opts.timestamp);
+        if (timestamp) {
+          el.receiptTime.textContent = timestamp;
+          el.receiptTimeRow.classList.remove('hidden');
+        } else {
+          el.receiptTimeRow.classList.add('hidden');
+        }
+
+        var respMin = opts.responseMinutes;
+        var hasRespMin = respMin !== null && respMin !== undefined && respMin !== '' && isFinite(Number(respMin));
+        if (hasRespMin) {
+          var minVal = Math.max(0, Math.round(Number(respMin)));
+          var slaMins = record && record.slaMinutes ? Number(record.slaMinutes) : 0;
+          var slaLabel = formatSlaThai(slaMins);
+          if (!isNeedInfo && slaMins > 0 && minVal <= slaMins && slaLabel) {
+            el.receiptSpeed.textContent = minVal + ' นาที (ผ่าน SLA ' + slaLabel + ')';
+          } else {
+            el.receiptSpeed.textContent = minVal + ' นาที';
+          }
+          el.receiptSpeedRow.classList.remove('hidden');
+        } else {
+          el.receiptSpeedRow.classList.add('hidden');
+        }
+
+        var noteText = safeText(opts.note);
+        if (noteText) {
+          el.receiptNote.textContent = noteText;
+          el.receiptNoteRow.classList.remove('hidden');
+        } else {
+          el.receiptNoteRow.classList.add('hidden');
+        }
+
+        showOnlyView('receipt');
+      }
+
+      function renderExpiredOrClosed(data) {
+        var record = data && data.record ? data.record : state.record;
+        if (record) {
+          renderHeaderBadges(record);
+        }
+
+        var isClosed = Boolean(data && data.isClosed);
+        var expiryDays = data && Number(data.expiryDays) > 0 ? Number(data.expiryDays) : 30;
+
+        if (isClosed) {
+          el.expiredTitle.textContent = 'รายการนี้ปิดงานแล้ว';
+          el.expiredSubtitle.textContent = safeText(
+            data && data.message,
+            'งานนี้ได้รับการปิดสถานะในระบบแล้ว หากต้องการสอบถามเพิ่มเติม กรุณาติดต่อธุรการ Admin'
+          );
+          el.expiredStatus.textContent = 'CLOSED';
+        } else {
+          el.expiredTitle.textContent = 'ลิงก์ยืนยันนี้หมดอายุแล้ว';
+          el.expiredSubtitle.textContent = safeText(
+            data && data.message,
+            'ลิงก์ยืนยันนี้หมดอายุแล้ว (เกิน ' + expiryDays + ' วัน) กรุณาติดต่อธุรการ Admin เพื่อขอรับลิงก์ใหม่'
+          );
+          el.expiredStatus.textContent = 'EXPIRED';
+        }
+
+        if (record) {
+          var subj = safeText(record.subjectRedacted);
+          var role = safeText(record.recipientRole);
+          el.expiredSubject.textContent = subj;
+          el.expiredSubjectRow.classList.toggle('hidden', !subj);
+          el.expiredRole.textContent = role;
+          el.expiredRoleRow.classList.toggle('hidden', !role);
+          el.expiredBox.classList.remove('hidden');
+        } else {
+          el.expiredBox.classList.add('hidden');
+        }
+
+        showOnlyView('expired');
+      }
+
+      function renderErrorView(isInvalid, message, allowRetry) {
+        if (isInvalid) {
+          renderHeaderBadges(null);
+          el.errorIconInvalid.classList.remove('hidden');
+          el.errorIconNetwork.classList.add('hidden');
+          el.errorTitle.className = 'state-title rose tef-th';
+          el.errorTitle.textContent = 'ไม่พบรหัสยืนยัน หรือลิงก์ไม่ถูกต้อง';
+          el.errorSubtitle.textContent = safeText(
+            message,
+            'ไม่พบรหัสยืนยัน หรือลิงก์ไม่ถูกต้อง กรุณาเปิดลิงก์จากอีเมลล่าสุด หรือติดต่อธุรการ Admin'
+          );
+        } else {
+          el.errorIconInvalid.classList.add('hidden');
+          el.errorIconNetwork.classList.remove('hidden');
+          el.errorTitle.className = 'state-title amber tef-th';
+          el.errorTitle.textContent = 'ไม่สามารถเชื่อมต่อระบบได้ชั่วคราว';
+          el.errorSubtitle.textContent = safeText(
+            message,
+            'ระบบขัดข้องชั่วคราวหรือการเชื่อมต่อใช้เวลานานเกินไป กรุณากดลองใหม่อีกครั้ง'
+          );
+        }
+
+        el.btnRetry.classList.toggle('hidden', !allowRetry);
+        showOnlyView('error');
+      }
+
+      function fetchJsonWithTimeout(url, options) {
+        var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timerId = null;
+
+        if (controller) {
+          options.signal = controller.signal;
+          timerId = setTimeout(function () {
+            controller.abort();
+          }, REQUEST_TIMEOUT_MS);
+        }
+
+        return fetch(url, options)
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('HTTP_' + response.status);
+            }
+            return response.text();
+          })
+          .then(function (rawText) {
+            try {
+              return JSON.parse(rawText);
+            } catch (parseErr) {
+              throw new Error('INVALID_JSON');
+            }
+          })
+          .finally(function () {
+            if (timerId !== null) {
+              clearTimeout(timerId);
+            }
+          });
+      }
+
+      function loadAckRecord() {
+        if (!state.token) {
+          renderErrorView(
+            true,
+            'ไม่พบรหัสยืนยันในลิงก์นี้ กรุณาเปิดผ่านปุ่มในอีเมลแจ้งเตือนจากระบบ TEF หรือติดต่อธุรการ Admin',
+            false
+          );
+          return;
+        }
+
+        showLoading('load');
+
+        var url = GAS_API_URL + '?api=1&t=' + encodeURIComponent(state.token);
+        fetchJsonWithTimeout(url, {
+          method: 'GET',
+          mode: 'cors',
+          credentials: 'omit',
+          redirect: 'follow',
+          cache: 'no-store'
+        })
+          .then(function (data) {
+            if (!data || typeof data !== 'object') {
+              renderErrorView(false, 'ได้รับข้อมูลตอบกลับไม่สมบูรณ์จากระบบ กรุณาลองใหม่อีกครั้ง', true);
+              return;
+            }
+
+            var view = safeText(data.view).toUpperCase();
+            if (data.record) {
+              state.record = data.record;
+            }
+
+            if (view === 'ACTION_FORM' && data.ok && data.record) {
+              renderActionForm(data.record);
+            } else if (view === 'DONE_ACK') {
+              renderReceipt({
+                status: 'ACKNOWLEDGED',
+                record: data.record,
+                timestamp: data.record ? data.record.ackTimestampBkk : '',
+                responseMinutes: data.record ? data.record.ackResponseMin : null,
+                note: data.record ? data.record.ackNote : '',
+                message: safeText(data.message)
+              });
+            } else if (view === 'DONE_NEED_INFO') {
+              renderReceipt({
+                status: 'NEED_INFO',
+                record: data.record,
+                timestamp: data.record ? data.record.ackTimestampBkk : '',
+                responseMinutes: data.record ? data.record.ackResponseMin : null,
+                note: data.record ? data.record.ackNote : '',
+                message: safeText(data.message)
+              });
+            } else if (view === 'EXPIRED_OR_CLOSED') {
+              renderExpiredOrClosed(data);
+            } else if (view === 'INVALID') {
+              renderErrorView(true, safeText(data.message), false);
+            } else {
+              renderErrorView(false, safeText(data.message), true);
+            }
+          })
+          .catch(function (err) {
+            var isTimeout = err && err.name === 'AbortError';
+            var msg = isTimeout
+              ? 'การเชื่อมต่อใช้เวลานานเกินกำหนด (25 วินาที) กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดลองใหม่อีกครั้ง'
+              : 'ไม่สามารถติดต่อเซิร์ฟเวอร์ TEF ได้ในขณะนี้ กรุณาตรวจสอบสัญญาณอินเทอร์เน็ตแล้วกดลองใหม่อีกครั้ง';
+            renderErrorView(false, msg, true);
+          });
+      }
+
+      function submitAction(actionType) {
+        if (state.isSubmitting || !state.token) {
+          return;
+        }
+
+        var noteVal = safeText(el.noteInput.value).slice(0, 300);
+        setFormBusy(true);
+        showFormError('');
+        showLoading('submit', actionType);
+
+        fetchJsonWithTimeout(GAS_API_URL, {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            token: state.token,
+            actionType: actionType,
+            note: noteVal
+          })
+        })
+          .then(function (data) {
+            if (!data || typeof data !== 'object') {
+              setFormBusy(false);
+              showOnlyView('form');
+              showFormError('ระบบตอบกลับไม่สมบูรณ์ กรุณากดยืนยันใหม่อีกครั้ง');
+              return;
+            }
+
+            if (data.ok) {
+              var finalStatus = safeText(data.status, actionType).toUpperCase();
+              var receiptNote = data.note !== undefined && data.note !== null
+                ? safeText(data.note)
+                : (data.alreadyDone && state.record && state.record.ackNote ? safeText(state.record.ackNote) : noteVal);
+
+              renderReceipt({
+                status: finalStatus === 'NEED_INFO' ? 'NEED_INFO' : 'ACKNOWLEDGED',
+                record: state.record,
+                timestamp: safeText(data.ackTimestamp),
+                responseMinutes: data.responseMinutes,
+                note: receiptNote,
+                message: safeText(data.message)
+              });
+              return;
+            }
+
+            var errCode = safeText(data.error).toUpperCase();
+            if (errCode === 'CLOSED') {
+              renderExpiredOrClosed({ isClosed: true, message: safeText(data.message), record: state.record });
+              return;
+            }
+            if (errCode === 'EXPIRED') {
+              renderExpiredOrClosed({ isClosed: false, message: safeText(data.message), record: state.record });
+              return;
+            }
+            if (errCode === 'INVALID_TOKEN' || errCode === 'MISSING_TOKEN') {
+              renderErrorView(true, safeText(data.message), false);
+              return;
+            }
+
+            setFormBusy(false);
+            showOnlyView('form');
+            showFormError(safeText(data.message, 'ไม่สามารถบันทึกข้อมูลได้ในขณะนี้ กรุณากดลองใหม่อีกครั้ง'));
+          })
+          .catch(function (err) {
+            setFormBusy(false);
+            showOnlyView('form');
+            var isTimeout = err && err.name === 'AbortError';
+            showFormError(
+              isTimeout
+                ? 'การบันทึกใช้เวลานานเกินกำหนด (25 วินาที) กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดปุ่มอีกครั้ง'
+                : 'เชื่อมต่อระบบไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วกดยืนยันใหม่อีกครั้ง'
+            );
+          });
+      }
+
+      // Wire events
+      el.noteInput.addEventListener('input', function () {
+        var len = el.noteInput.value.length;
+        el.noteCounter.textContent = len + '/300';
+      });
+
+      el.noteInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          el.noteInput.blur();
+        }
+      });
+
+      el.btnConfirmAck.addEventListener('click', function () {
+        submitAction('ACKNOWLEDGED');
+      });
+
+      el.btnNeedInfo.addEventListener('click', function () {
+        submitAction('NEED_INFO');
+      });
+
+      el.btnRetry.addEventListener('click', function () {
+        loadAckRecord();
+      });
+
+      // Boot
+      try {
+        var params = new URLSearchParams(window.location.search);
+        state.token = safeText(params.get('t'));
+      } catch (e) {
+        state.token = '';
+      }
+
+      loadAckRecord();
+    })();
+  </script>
+</body>
+</html>
