@@ -107,10 +107,11 @@
     }
 
     .header-title {
-      font-size: 16px;
+      font-size: clamp(13px, 3.6vw, 15.5px);
       font-weight: 700;
-      line-height: 1.375;
+      line-height: 1.35;
       color: #FFFFFF;
+      white-space: nowrap;
       margin: 6px 0 0;
     }
 
@@ -353,18 +354,18 @@
       padding-top: 2px;
     }
 
-    /* Style A: Glossy 3D Emerald Pill */
-    .btn-green-a {
+    /* Style B: Modern Sleek Emerald-Mint Gradient Pill */
+    .btn-green-b {
       width: 100%;
       min-height: 54px;
-      padding: 11px 14px 11px 20px;
+      padding: 13px 22px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
-      background: linear-gradient(180deg, #27c75b 0%, #16a34a 52%, #13803b 100%);
-      border: 2px solid #146c35;
-      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.36), inset 0 2px 1px rgba(255, 255, 255, 0.35), inset 0 -2px 2px rgba(0, 0, 0, 0.14);
+      background: linear-gradient(100deg, #0d9448 0%, #16a34a 45%, #22c55e 80%, #34d399 100%);
+      border: none;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
       color: #FFFFFF;
       border-radius: 9999px;
       font-size: 16px;
@@ -375,43 +376,38 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn-green-a:hover:not(:disabled) {
-      filter: brightness(1.04);
+    .btn-green-b:hover:not(:disabled) {
+      filter: brightness(1.05);
       transform: translateY(-1px);
-      box-shadow: 0 11px 24px rgba(22, 163, 74, 0.44), inset 0 2px 1px rgba(255, 255, 255, 0.4);
+      box-shadow: 0 13px 28px rgba(16, 185, 129, 0.46);
     }
 
-    .btn-green-a:active:not(:disabled) {
+    .btn-green-b:active:not(:disabled) {
       transform: translateY(1px);
     }
 
-    .btn-green-a:focus-visible {
-      outline: 3px solid rgba(22, 163, 74, 0.45);
+    .btn-green-b:focus-visible {
+      outline: 3px solid rgba(16, 185, 129, 0.45);
       outline-offset: 2px;
     }
 
-    .btn-green-a:disabled {
+    .btn-green-b:disabled {
       opacity: 0.65;
       cursor: not-allowed;
       transform: none;
     }
 
-    .btn-green-label {
-      flex: 1;
-      text-align: center;
-    }
-
-    .btn-check-circle {
-      width: 32px;
-      height: 32px;
+    .btn-check-ring {
+      width: 28px;
+      height: 28px;
       border-radius: 9999px;
-      background-color: #FFFFFF;
-      color: #15803D;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      background-color: transparent;
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
     }
 
     /* Secondary Button: Clean Outline Navy Pill */
@@ -775,13 +771,13 @@
         </div>
 
         <div class="actions-group">
-          <button id="btn-confirm-ack" type="button" class="btn-green-a tef-th">
-            <span class="btn-green-label">ยืนยันรับทราบเรื่อง/งานนี้แล้ว</span>
-            <span class="btn-check-circle" aria-hidden="true">
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+          <button id="btn-confirm-ack" type="button" class="btn-green-b tef-th">
+            <span class="btn-check-ring" aria-hidden="true">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
               </svg>
             </span>
+            <span>ยืนยันรับทราบเรื่อง/งานนี้แล้ว</span>
           </button>
 
           <button id="btn-need-info" type="button" class="btn-navy-outline tef-th">
